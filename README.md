@@ -1,0 +1,12 @@
+# OrthoCraft Scoop bucket
+
+Installs [OrthoCraft](https://github.com/OrthoCraft/OrthoCraft) with [Scoop](https://scoop.sh).
+It needs Windows 10 or 11 and an NVIDIA graphics card. The download is about 1.6 GB.
+
+```powershell
+scoop bucket add orthocraft https://github.com/OrthoCraft/scoop-bucket
+```
+
+```powershell
+scoop install orthocraft
+```

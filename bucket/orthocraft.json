@@ -1,0 +1,34 @@
+{
+    "version": "0.1.0",
+    "description": "Turns drone photos into measured maps and 3D data. Needs Windows 10 or 11 and an NVIDIA graphics card.",
+    "homepage": "https://github.com/OrthoCraft/OrthoCraft",
+    "license": "Apache-2.0|MIT",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/OrthoCraft/OrthoCraft/releases/download/v0.1.0/OrthoCraft-Setup-0.1.0.exe",
+                "https://github.com/OrthoCraft/OrthoCraft/releases/download/v0.1.0/OrthoCraft-Setup-0.1.0-1.bin"
+            ],
+            "hash": [
+                "0c3278be65c5f1ea9800d9ea2cad8c107b4b61ba03186d9310a06d7b9df6e264",
+                "cf533a401a02e1f049f8627e327335f2b7d93314d5177b6aa0017f57cf9b122a"
+            ]
+        }
+    },
+    "installer": {
+        "script": [
+            "$setup = Start-Process \"$dir\\OrthoCraft-Setup-0.1.0.exe\" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', \"/DIR=`\"$dir\\app`\"\" -Wait -PassThru",
+            "if ($setup.ExitCode -ne 0) { abort \"OrthoCraft setup failed with code $($setup.ExitCode).\" }",
+            "Remove-Item \"$dir\\OrthoCraft-Setup-*\""
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$remove = \"$dir\\app\\unins000.exe\"",
+            "if (Test-Path $remove) {",
+            "    Start-Process $remove -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait",
+            "    for ($i = 0; (Test-Path $remove) -and $i -lt 120; $i++) { Start-Sleep 1 }",
+            "}"
+        ]
+    }
+}
