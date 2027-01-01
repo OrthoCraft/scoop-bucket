@@ -28,3 +28,19 @@ scoop bucket add orthocraft https://github.com/OrthoCraft/scoop-bucket
 ```powershell
 scoop install orthocraft
 ```
+
+## Uninstall
+
+If you installed with Scoop:
+
+```powershell
+scoop uninstall orthocraft
+```
+
+To remove Scoop itself too, along with everything installed with it:
+
+```powershell
+scoop uninstall scoop
+```
+
+Your project files stay.
