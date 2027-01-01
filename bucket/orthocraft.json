@@ -1,23 +1,23 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Turns drone photos into measured maps and 3D data. Needs Windows 10 or 11 and an NVIDIA graphics card.",
     "homepage": "https://github.com/OrthoCraft/OrthoCraft",
     "license": "Apache-2.0|MIT",
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/OrthoCraft/OrthoCraft/releases/download/v0.1.0/OrthoCraft-Setup-0.1.0.exe",
-                "https://github.com/OrthoCraft/OrthoCraft/releases/download/v0.1.0/OrthoCraft-Setup-0.1.0-1.bin"
+                "https://github.com/OrthoCraft/OrthoCraft/releases/download/v0.1.1/OrthoCraft-Setup-0.1.1.exe",
+                "https://github.com/OrthoCraft/OrthoCraft/releases/download/v0.1.1/OrthoCraft-Setup-0.1.1-1.bin"
             ],
             "hash": [
-                "0c3278be65c5f1ea9800d9ea2cad8c107b4b61ba03186d9310a06d7b9df6e264",
-                "cf533a401a02e1f049f8627e327335f2b7d93314d5177b6aa0017f57cf9b122a"
+                "cf50c44bf5b3f9393746052213822c64e98eff988adecd96d47e84cc82db5655",
+                "86594eb40d582ddd815c4c409c3abff343634c3475a6ddcbb9ff4a51c14c5832"
             ]
         }
     },
     "installer": {
         "script": [
-            "$setup = Start-Process \"$dir\\OrthoCraft-Setup-0.1.0.exe\" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', \"/DIR=`\"$dir\\app`\"\" -Wait -PassThru",
+            "$setup = Start-Process \"$dir\\OrthoCraft-Setup-0.1.1.exe\" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', \"/DIR=`\"$dir\\app`\"\" -Wait -PassThru",
             "if ($setup.ExitCode -ne 0) { abort \"OrthoCraft setup failed with code $($setup.ExitCode).\" }",
             "Remove-Item \"$dir\\OrthoCraft-Setup-*\""
         ]
